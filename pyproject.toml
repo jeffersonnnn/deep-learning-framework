@@ -1,0 +1,15 @@
+[build-system]
+requires = ['poetry-core>=1.0.0']
+build-backend = 'poetry.core.masonry.api'
+
+[tool.poetry]
+name = 'deep-learning-framework'
+version = '1.0'
+description = 'An end-to-end machine learning pipeline'
+authors = ['Your Name <your@email.com>']
+
+[tool.poetry.dependencies]
+python = '^3.9'
+
+[tool.poetry.dev-dependencies]
+# Add your dev dependencies here

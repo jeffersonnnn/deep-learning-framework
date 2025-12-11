@@ -1,0 +1,2 @@
+# List of dependencies required by the project
+# Add your dependencies here, e.g. tensorflow, numpy, etc.
