@@ -1,8 +1,7 @@
-# Main entry point for the application
+from deep_learning_framework.preprocessing import DataPreprocessor
 
-import os
-import sys
+data_preprocessor = DataPreprocessor('data.csv')
 
-if __name__ == '__main__':
-    # Your application code here
-    print('Welcome to deep-learning-framework')
+data = data_preprocessor.load_data()
+X_train, X_test, y_train, y_test = data_preprocessor.split_data(data)
+print(X_train.head())
