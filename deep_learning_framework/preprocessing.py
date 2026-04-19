@@ -1,17 +1,15 @@
 import pandas as pd
-import numpy as np
-from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from typing import List
 
 class DataPreprocessor:
-    def __init__(self, data_path):
-        self.data_path = data_path
-    
-    def load_data(self):
-        data = pd.read_csv(self.data_path)
-        return data
-    
-    def split_data(self, data):
-        X = data.drop('target', axis=1)
-        y = data['target']
-        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-        return X_train, X_test, y_train, y_test
+    def __init__(self, features: List[str], target: str):
+        self.features = features
+        self.target = target
+        self.scaler = StandardScaler()
+
+    def preprocess_data(self, data: pd.DataFrame) -> pd.DataFrame:
+        scaled_data = self.scaler.fit_transform(data[self.features])
+        scaled_df = pd.DataFrame(scaled_data, columns=self.features)
+        scaled_df[self.target] = data[self.target]
+        return scaled_df
